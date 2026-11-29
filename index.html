@@ -14,8 +14,6 @@
 --orange:#ff6500;
 --gold:#ffd000;
 --red:#ff2600;
---bg:#050608;
---panel:#101217;
 }
 
 * {
@@ -316,62 +314,6 @@ height:100%;
 background:linear-gradient(90deg,var(--gold),var(--orange),var(--red));
 }
 
-/* POWER LAB */
-
-.powerlab {
-max-width:800px;
-margin:auto;
-text-align:center;
-}
-
-.number {
-font-size:65px;
-color:var(--gold);
-text-shadow:0 0 25px var(--orange);
-margin:25px;
-}
-
-.powerbar {
-height:25px;
-background:#252831;
-border-radius:20px;
-overflow:hidden;
-margin:25px 0;
-}
-
-.powerfill {
-height:100%;
-width:5%;
-background:linear-gradient(90deg,var(--gold),var(--orange),var(--red));
-transition:.8s;
-}
-
-/* QUIZ */
-
-.answer {
-display:block;
-width:100%;
-padding:14px;
-margin:10px 0;
-border-radius:12px;
-background:#15171d;
-color:white;
-border:1px solid #292d35;
-text-align:left;
-cursor:pointer;
-}
-
-.answer:hover {
-background:var(--orange);
-}
-
-.answer:disabled {
-cursor:default;
-}
-
-.correct {background:#087f42!important;}
-.wrong {background:#941f2f!important;}
-
 /* FINAL */
 
 .final {
@@ -471,8 +413,6 @@ letter-spacing:4px;
 <a href="#world">MY WORLD</a>
 <a href="#gaming">GAMING</a>
 <a href="#socials">SOCIALS</a>
-<a href="#power">POWER</a>
-<a href="#quiz">QUIZ</a>
 </div>
 
 </nav>
@@ -698,7 +638,7 @@ They are not clickable invite links.
 
 <section>
 
-<h2 class="title">⚡ FIREFOX SAIYAN STATS</h2>
+<h2 class="title">⚡ FIREFOX STATS</h2>
 
 <div class="stats">
 
@@ -706,83 +646,37 @@ They are not clickable invite links.
 <div class="stathead">
 <span>Creativity</span><b>95%</b>
 </div>
-<div class="bar"><div class="fill" style="width:95%"></div></div>
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
 </div>
 
 <div class="stat">
 <div class="stathead">
 <span>Gaming</span><b>90%</b>
 </div>
-<div class="bar"><div class="fill" style="width:90%"></div></div>
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
 </div>
 
 <div class="stat">
 <div class="stathead">
 <span>Coding</span><b>85%</b>
 </div>
-<div class="bar"><div class="fill" style="width:85%"></div></div>
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
 </div>
 
 <div class="stat">
 <div class="stathead">
 <span>Firefox Energy</span><b>9999+</b>
 </div>
-<div class="bar"><div class="fill" style="width:100%"></div></div>
+<div class="bar">
+<div class="fill" style="width:100%"></div>
 </div>
-
 </div>
-</section>
-
-<!-- POWER LAB -->
-
-<section id="power">
-
-<h2 class="title">⚡ POWER LAB</h2>
-
-<p class="sub">Let's see what the scouter says...</p>
-
-<div class="card powerlab">
-
-<h3>SCOUTER ONLINE</h3>
-
-<div id="powerNumber" class="number">9,001</div>
-
-<button class="btn" onclick="powerUp()">⚡ POWER UP!</button>
-
-<div class="powerbar">
-<div id="powerFill" class="powerfill"></div>
-</div>
-
-<p id="scouter" style="color:#aaa;font-size:19px">
-Scouter: standing by...
-</p>
-
-</div>
-</section>
-
-<!-- QUIZ -->
-
-<section id="quiz">
-
-<h2 class="title">🧠 DRAGON BALL QUIZ</h2>
-
-<p class="sub">Only true Z Warriors survive this test.</p>
-
-<div class="card" style="max-width:700px;margin:auto">
-
-<div style="font-size:24px;margin-bottom:20px">
-Who is Goku's legendary Saiyan rival?
-</div>
-
-<button class="answer" onclick="answer(this,false)">A. Krillin</button>
-
-<button class="answer" onclick="answer(this,true)">B. Vegeta</button>
-
-<button class="answer" onclick="answer(this,false)">C. Yamcha</button>
-
-<button class="answer" onclick="answer(this,false)">D. Mr. Satan</button>
-
-<p id="quizResult" style="margin-top:20px;font-size:20px"></p>
 
 </div>
 </section>
@@ -797,7 +691,6 @@ Who is Goku's legendary Saiyan rival?
 Keep learning.
 Keep creating.
 Keep exploring.
-Keep powering up.
 The next level is yours to discover.
 </p>
 
@@ -811,55 +704,9 @@ The next level is yours to discover.
 Built with imagination, code and creativity.
 </footer>
 
+<!-- BACKGROUND ANIMATION -->
+
 <script>
-
-/* POWER LAB */
-
-function powerUp() {
-
-const n = Math.floor(Math.random()*999999)+9001;
-
-document.getElementById("powerNumber").textContent =
-n.toLocaleString();
-
-document.getElementById("powerFill").style.width =
-Math.min(100,Math.floor(n/10000))+"%";
-
-const s = document.getElementById("scouter");
-
-if(n > 900000) {
-s.textContent = "🚨 SCOUTER ERROR: POWER LEVEL TOO HIGH!!!";
-}
-else if(n > 600000) {
-s.textContent = "🔥 LEGENDARY POWER DETECTED!";
-}
-else if(n > 300000) {
-s.textContent = "⚡ EXTREME POWER DETECTED!";
-}
-else {
-s.textContent = "💥 POWER LEVEL RISING!";
-}
-
-}
-
-/* QUIZ */
-
-function answer(button,correct) {
-
-document.querySelectorAll(".answer").forEach(b => {
-b.disabled = true;
-});
-
-button.classList.add(correct ? "correct" : "wrong");
-
-document.getElementById("quizResult").textContent =
-correct
-? "🔥 CORRECT! Saiyan potential detected!"
-: "❌ Not quite! The answer was Vegeta.";
-
-}
-
-/* FIRE PARTICLES */
 
 for(let i=0;i<35;i++) {
 
