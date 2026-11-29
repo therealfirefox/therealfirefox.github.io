@@ -1,1337 +1,516 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
+<title>Firefox 🔥 | My World</title>
 
-<title>Firefox 🔥 | Dragon Ball World</title>
-
-<!-- FIREFOX WEBSITE ICON -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305080c'/%3E%3Ctext x='50' y='73' text-anchor='middle' font-size='62'%3E🔥%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
 
 <style>
-
-:root{
-    --orange:#ff6500;
-    --gold:#ffd000;
-    --red:#ff2600;
-    --bg:#050608;
-    --panel:#101217;
-    --text:#f5f5f5;
-    --muted:#8b9099;
-}
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+:root {
+--orange:#ff6500;
+--gold:#ffd000;
+--red:#ff2600;
+--bg:#050608;
+--panel:#101217;
 }
 
-html{
-    scroll-behavior:smooth;
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:
-        radial-gradient(circle at 50% -10%,#ff65002b,transparent 35%),
-        radial-gradient(circle at 100% 55%,#6a00ff14,transparent 30%),
-        var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
+html {
+scroll-behavior:smooth;
+scroll-padding-top:100px;
 }
-
-/* =========================
-   NAVIGATION
-========================= */
-
-nav{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    z-index:1000;
-
-    padding:14px 6%;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
 
-    background:#050608e8;
-    backdrop-filter:blur(15px);
-
-    border-bottom:1px solid #ff650044;
+body {
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(circle at 50% -10%,#ff65002b,transparent 35%),
+#050608;
+color:white;
+overflow-x:hidden;
 }
 
-.logo{
-    font-size:23px;
-    font-weight:900;
+/* NAVIGATION */
 
-    color:var(--orange);
-
-    text-shadow:
-        0 0 15px #ff4d00;
+nav {
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+padding:16px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+background:#050608ee;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #ff650044;
 }
 
-.navlinks{
-    display:flex;
-    gap:17px;
-    flex-wrap:wrap;
-    justify-content:center;
+.logo {
+font-size:23px;
+font-weight:900;
+color:var(--orange);
 }
-
-.navlinks a{
-    color:#aaa;
-    text-decoration:none;
 
-    font-size:12px;
-    font-weight:800;
-
-    transition:.2s;
+.navlinks {
+display:flex;
+gap:16px;
+flex-wrap:wrap;
 }
-
-.navlinks a:hover{
-    color:var(--orange);
 
-    text-shadow:
-        0 0 10px var(--orange);
+.navlinks a {
+color:#aaa;
+text-decoration:none;
+font-size:12px;
+font-weight:bold;
+transition:.3s;
 }
 
-/* =========================
-   GENERAL
-========================= */
-
-section{
-    padding:110px 7%;
-    min-height:80vh;
+.navlinks a:hover {
+color:var(--orange);
 }
-
-/* =========================
-   HERO
-========================= */
 
-.hero{
-    min-height:100vh;
+/* GENERAL */
 
-    display:grid;
-    place-items:center;
-
-    text-align:center;
-
-    padding:130px 20px 80px;
-}
-
-.hero-inner{
-    max-width:1000px;
+section {
+padding:110px 7%;
+min-height:70vh;
 }
-
-.avatar-hero{
-    width:190px;
-    height:190px;
-
-    object-fit:cover;
-
-    border-radius:50%;
 
-    border:4px solid var(--orange);
-
-    box-shadow:
-        0 0 50px #ff550066;
-
-    animation:
-        heroFloat 3s ease-in-out infinite;
+.title {
+font-size:clamp(35px,6vw,58px);
+margin-bottom:12px;
+background:linear-gradient(90deg,white,var(--orange));
+-webkit-background-clip:text;
+color:transparent;
 }
-
-@keyframes heroFloat{
 
-    50%{
-        transform:translateY(-12px);
-    }
-
+.sub {
+color:#888;
+font-size:17px;
+margin-bottom:40px;
 }
-
-.hero h1{
-
-    margin-top:25px;
-
-    font-size:
-        clamp(58px,12vw,145px);
 
-    letter-spacing:8px;
+/* HERO */
 
-    background:
-        linear-gradient(
-            90deg,
-            #fff,
-            var(--gold),
-            var(--orange),
-            var(--red)
-        );
-
-    -webkit-background-clip:text;
-
-    color:transparent;
-
-    filter:
-        drop-shadow(
-            0 0 20px #ff450055
-        );
+.hero {
+min-height:100vh;
+display:grid;
+place-items:center;
+text-align:center;
+padding:130px 20px 80px;
 }
 
-.hero h2{
-
-    color:#aaa;
-
-    margin:
-        8px 0 18px;
+.avatar-hero {
+width:190px;
+height:190px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid var(--orange);
+box-shadow:0 0 50px #ff550066;
+animation:float 3s ease-in-out infinite;
 }
-
-.hero p{
-
-    max-width:760px;
 
-    margin:auto;
-
-    color:#888;
-
-    font-size:18px;
-
-    line-height:1.8;
+@keyframes float {
+50% {transform:translateY(-12px);}
 }
-
-/* =========================
-   BUTTON
-========================= */
-
-.btn{
-
-    display:inline-block;
-
-    margin-top:25px;
 
-    padding:14px 25px;
-
-    border-radius:30px;
-
-    color:#fff;
-
-    text-decoration:none;
-
-    font-weight:900;
-
-    border:
-        1px solid var(--orange);
-
-    background:
-        linear-gradient(
-            135deg,
-            #ff9700,
-            #ff3200
-        );
-
-    cursor:pointer;
-
-    transition:.25s;
-
-    box-shadow:
-        0 0 18px #ff550022;
+.hero h1 {
+margin-top:25px;
+font-size:clamp(55px,12vw,145px);
+letter-spacing:8px;
+background:linear-gradient(90deg,white,var(--gold),var(--orange),var(--red));
+-webkit-background-clip:text;
+color:transparent;
 }
-
-.btn:hover{
-
-    transform:
-        translateY(-4px)
-        scale(1.03);
 
-    box-shadow:
-        0 0 35px #ff550088;
+.hero h2 {
+color:#aaa;
+margin:12px 0 20px;
 }
-
-/* =========================
-   TITLES
-========================= */
-
-.title{
-
-    font-size:
-        clamp(38px,6vw,58px);
-
-    margin-bottom:10px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #fff,
-            var(--orange)
-        );
-
-    -webkit-background-clip:text;
-
-    color:transparent;
+.hero p {
+max-width:700px;
+margin:auto;
+color:#999;
+font-size:18px;
+line-height:1.8;
 }
-
-.sub{
 
-    color:#777;
+/* BUTTONS */
 
-    font-size:18px;
-
-    margin-bottom:40px;
+.btn {
+display:inline-block;
+margin-top:22px;
+padding:14px 25px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+border:1px solid var(--orange);
+background:linear-gradient(135deg,#ff9700,#ff3200);
+cursor:pointer;
+transition:.3s;
 }
-
-/* =========================
-   CARDS
-========================= */
-
-.grid{
-
-    display:grid;
 
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(235px,1fr)
-        );
-
-    gap:20px;
+.btn:hover {
+transform:translateY(-4px);
+box-shadow:0 0 30px #ff550088;
 }
-
-.card{
-
-    padding:28px;
 
-    border-radius:20px;
+/* CARDS */
 
-    background:
-        linear-gradient(
-            145deg,
-            #15171d,
-            #090a0e
-        );
-
-    border:
-        1px solid #252831;
-
-    transition:.3s;
+.grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+gap:20px;
 }
-
-.card:hover{
-
-    transform:
-        translateY(-7px);
 
-    border-color:
-        var(--orange);
-
-    box-shadow:
-        0 18px 50px #ff550022;
+.card {
+padding:28px;
+border-radius:20px;
+background:linear-gradient(145deg,#15171d,#090a0e);
+border:1px solid #252831;
+transition:.3s;
 }
-
-.icon{
-
-    font-size:48px;
 
-    margin-bottom:15px;
+.card:hover {
+transform:translateY(-7px);
+border-color:var(--orange);
+box-shadow:0 18px 50px #ff550022;
 }
 
-.card h3{
-
-    color:#ff8500;
-
-    font-size:24px;
-
-    margin-bottom:12px;
+.icon {
+font-size:45px;
+margin-bottom:15px;
 }
-
-.card p{
 
-    color:#999;
-
-    line-height:1.7;
+.card h3 {
+color:#ff8500;
+font-size:24px;
+margin-bottom:12px;
 }
-
-/* =========================
-   DRAGON BALL TIMELINE
-========================= */
-
-.timeline{
-
-    max-width:1050px;
 
-    margin:auto;
-
-    position:relative;
+.card p {
+color:#999;
+line-height:1.7;
 }
-
-.timeline:before{
-
-    content:"";
-
-    position:absolute;
 
-    left:50%;
+/* ABOUT */
 
-    top:0;
-    bottom:0;
-
-    width:3px;
-
-    background:
-        linear-gradient(
-            var(--gold),
-            var(--orange),
-            transparent
-        );
+.about {
+max-width:1050px;
+margin:auto;
+display:grid;
+grid-template-columns:300px 1fr;
+gap:45px;
+align-items:center;
 }
-
-.era{
-
-    position:relative;
-
-    width:46%;
-
-    margin:30px 0;
-
-    padding:25px;
 
-    background:#101217;
-
-    border:
-        1px solid #252831;
-
-    border-radius:18px;
+.avatar {
+width:290px;
+height:290px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid var(--orange);
+box-shadow:0 0 50px #ff550055;
 }
-
-.era:nth-child(even){
 
-    margin-left:54%;
+.abouttext {
+font-size:18px;
+line-height:1.9;
+color:#aaa;
 }
-
-.era:after{
-
-    content:"";
-
-    position:absolute;
-
-    top:31px;
 
-    width:15px;
-    height:15px;
-
-    border-radius:50%;
-
-    background:var(--orange);
-
-    box-shadow:
-        0 0 18px var(--orange);
+.abouttext strong {
+color:#ff8500;
 }
 
-.era:nth-child(odd):after{
+/* GAMING */
 
-    right:-9%;
+.gaming-card {
+min-height:275px;
 }
 
-.era:nth-child(even):after{
-
-    left:-9%;
+.username {
+font-weight:bold;
+color:white;
+overflow-wrap:anywhere;
 }
-
-.year{
 
-    font-size:20px;
+/* SOCIALS */
 
-    font-weight:900;
-
-    color:var(--orange);
+.social-card {
+min-height:240px;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
 }
-
-.era h3{
 
-    font-size:25px;
-
-    margin:
-        7px 0 10px;
+.social-label {
+font-size:12px;
+letter-spacing:1.5px;
+color:#ff9a45;
+font-weight:bold;
 }
-
-.era p{
 
-    color:#999;
-
-    line-height:1.7;
+.social-handle {
+font-size:17px;
+font-weight:bold;
+color:white;
+margin:8px 0;
+overflow-wrap:anywhere;
 }
-
-.power{
 
-    color:var(--gold);
-
-    font-weight:900;
-
-    margin-top:12px;
+.social-card .btn {
+margin-top:auto;
 }
-
-/* =========================
-   ABOUT FIREFOX
-========================= */
-
-.about{
 
-    max-width:1050px;
-
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-        300px 1fr;
-
-    gap:45px;
-
-    align-items:center;
+.note {
+color:#777;
+margin-top:22px;
+font-size:14px;
 }
-
-.avatar{
-
-    width:290px;
-    height:290px;
 
-    object-fit:cover;
+/* STATS */
 
-    border-radius:50%;
-
-    border:
-        4px solid var(--orange);
-
-    box-shadow:
-        0 0 50px #ff550055;
+.stats {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
 }
-
-.abouttext{
 
-    font-size:18px;
-
-    line-height:1.9;
-
-    color:#aaa;
+.stat {
+padding:22px;
+background:#111319;
+border:1px solid #252831;
+border-radius:18px;
 }
 
-.abouttext strong{
-
-    color:#ff8500;
+.stathead {
+display:flex;
+justify-content:space-between;
+color:#aaa;
+margin-bottom:10px;
 }
-
-/* =========================
-   STATS
-========================= */
 
-.stats{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(220px,1fr)
-        );
-
-    gap:20px;
+.bar {
+height:12px;
+background:#252831;
+border-radius:20px;
+overflow:hidden;
 }
-
-.stat{
-
-    padding:22px;
-
-    background:#111319;
-
-    border:
-        1px solid #252831;
 
-    border-radius:18px;
+.fill {
+height:100%;
+background:linear-gradient(90deg,var(--gold),var(--orange),var(--red));
 }
 
-.stathead{
+/* POWER LAB */
 
-    display:flex;
-
-    justify-content:space-between;
-
-    color:#aaa;
-
-    margin-bottom:8px;
+.powerlab {
+max-width:800px;
+margin:auto;
+text-align:center;
 }
-
-.bar{
-
-    height:12px;
-
-    background:#252831;
-
-    border-radius:20px;
 
-    overflow:hidden;
+.number {
+font-size:65px;
+color:var(--gold);
+text-shadow:0 0 25px var(--orange);
+margin:25px;
 }
 
-.fill{
-
-    height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--gold),
-            var(--orange),
-            var(--red)
-        );
-
-    box-shadow:
-        0 0 15px var(--orange);
+.powerbar {
+height:25px;
+background:#252831;
+border-radius:20px;
+overflow:hidden;
+margin:25px 0;
 }
 
-/* =========================
-   GAMING
-========================= */
-
-.gaming-card{
-
-    min-height:275px;
+.powerfill {
+height:100%;
+width:5%;
+background:linear-gradient(90deg,var(--gold),var(--orange),var(--red));
+transition:.8s;
 }
 
-.username{
+/* QUIZ */
 
-    font-weight:900;
-
-    color:#eee;
+.answer {
+display:block;
+width:100%;
+padding:14px;
+margin:10px 0;
+border-radius:12px;
+background:#15171d;
+color:white;
+border:1px solid #292d35;
+text-align:left;
+cursor:pointer;
 }
-
-/* =========================
-   POWER LAB
-========================= */
 
-.powerlab{
-
-    max-width:800px;
-
-    margin:auto;
-
-    text-align:center;
+.answer:hover {
+background:var(--orange);
 }
-
-.number{
-
-    font-size:72px;
-
-    color:var(--gold);
-
-    text-shadow:
-        0 0 25px var(--orange);
 
-    margin:25px;
+.answer:disabled {
+cursor:default;
 }
 
-.powerbar{
+.correct {background:#087f42!important;}
+.wrong {background:#941f2f!important;}
 
-    height:25px;
+/* FINAL */
 
-    background:#22252b;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    margin:25px 0;
+.final {
+text-align:center;
+min-height:auto;
+padding:120px 20px;
 }
-
-.powerfill{
-
-    height:100%;
-
-    width:5%;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--gold),
-            var(--orange),
-            var(--red)
-        );
 
-    transition:.8s;
+.final h2 {
+font-size:clamp(35px,6vw,70px);
+background:linear-gradient(90deg,white,var(--gold),var(--orange));
+-webkit-background-clip:text;
+color:transparent;
 }
-
-/* =========================
-   QUIZ
-========================= */
-
-.answer{
-
-    display:block;
-
-    width:100%;
-
-    padding:14px;
-
-    margin:10px 0;
-
-    border-radius:12px;
-
-    background:#15171d;
 
-    color:#fff;
-
-    border:
-        1px solid #292d35;
-
-    text-align:left;
-
-    cursor:pointer;
+.final p {
+color:#888;
+max-width:680px;
+margin:20px auto;
+line-height:1.8;
 }
 
-.answer:hover{
+/* FOOTER */
 
-    background:
-        var(--orange);
+footer {
+text-align:center;
+padding:35px;
+color:#666;
+border-top:1px solid #20232a;
 }
 
-.correct{
+/* FIRE PARTICLES */
 
-    background:
-        #087f42 !important;
+.spark {
+position:fixed;
+width:4px;
+height:4px;
+border-radius:50%;
+background:var(--orange);
+box-shadow:0 0 12px var(--orange);
+z-index:-1;
+animation:rise linear infinite;
 }
 
-.wrong{
-
-    background:
-        #941f2f !important;
+@keyframes rise {
+from {transform:translateY(110vh);opacity:0;}
+20% {opacity:1;}
+to {transform:translateY(-10vh);opacity:0;}
 }
-
-/* =========================
-   FINAL
-========================= */
-
-.final{
-
-    text-align:center;
 
-    min-height:auto;
+/* MOBILE */
 
-    padding-top:120px;
+@media(max-width:700px) {
 
-    padding-bottom:120px;
+nav {
+flex-direction:column;
+gap:10px;
 }
 
-.final h2{
-
-    font-size:
-        clamp(35px,6vw,70px);
-
-    background:
-        linear-gradient(
-            90deg,
-            #fff,
-            var(--gold),
-            var(--orange)
-        );
-
-    -webkit-background-clip:text;
-
-    color:transparent;
+.navlinks {
+justify-content:center;
+gap:12px;
 }
-
-.final p{
-
-    color:#777;
-
-    max-width:680px;
 
-    margin:
-        20px auto;
-
-    line-height:1.7;
+section {
+padding:100px 6%;
 }
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
 
-    text-align:center;
-
-    padding:35px;
-
-    color:#555;
-
-    border-top:
-        1px solid #20232a;
+.about {
+grid-template-columns:1fr;
+text-align:center;
 }
-
-/* =========================
-   FIRE PARTICLES
-========================= */
 
-.spark{
-
-    position:fixed;
-
-    width:4px;
-    height:4px;
-
-    border-radius:50%;
-
-    background:
-        var(--orange);
-
-    box-shadow:
-        0 0 12px var(--orange);
-
-    z-index:-1;
-
-    animation:
-        rise linear infinite;
+.avatar {
+margin:auto;
 }
-
-@keyframes rise{
 
-    from{
-
-        transform:
-            translateY(110vh);
-
-        opacity:0;
-    }
-
-    20%{
-        opacity:1;
-    }
-
-    to{
-
-        transform:
-            translateY(-10vh);
-
-        opacity:0;
-    }
+.hero h1 {
+letter-spacing:4px;
 }
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:700px){
-
-    nav{
-
-        flex-direction:column;
-
-        gap:9px;
-
-        padding:
-            10px 4%;
-    }
-
-    .navlinks{
-
-        gap:10px;
-    }
 
-    section{
-
-        padding:
-            100px 6%;
-    }
-
-    .about{
-
-        grid-template-columns:1fr;
-
-        text-align:center;
-    }
-
-    .avatar{
-
-        margin:auto;
-    }
-
-    .timeline:before{
-
-        left:8px;
-    }
-
-    .era,
-    .era:nth-child(even){
-
-        width:
-            calc(100% - 30px);
-
-        margin-left:30px;
-    }
-
-    .era:after,
-    .era:nth-child(even):after{
-
-        left:-30px;
-    }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+<!-- NAVIGATION -->
 
 <nav>
 
-<div class="logo">
-🔥 FIREFOX
-</div>
+<div class="logo">🔥 FIREFOX</div>
 
 <div class="navlinks">
-
 <a href="#home">HOME</a>
-<a href="#history">HISTORY</a>
 <a href="#about">ABOUT</a>
+<a href="#world">MY WORLD</a>
 <a href="#gaming">GAMING</a>
+<a href="#socials">SOCIALS</a>
 <a href="#power">POWER</a>
 <a href="#quiz">QUIZ</a>
-
 </div>
 
 </nav>
 
-
-<!-- =========================
-     HOME
-========================= -->
+<!-- HOME -->
 
 <section id="home" class="hero">
 
-<div class="hero-inner">
+<div>
 
 <img
 class="avatar-hero"
 src="firefox-avatar.jpg"
 alt="Firefox avatar">
 
-<h1>
-FIREFOX
-</h1>
+<h1>FIREFOX</h1>
 
-<h2>
-🔥 MY DRAGON BALL WORLD 🐉
-</h2>
+<h2>🔥 WELCOME TO MY WORLD 🦊</h2>
 
 <p>
-
-Welcome to the Firefox universe —
-where Dragon Ball, gaming,
-technology, coding, AI and
-creativity power up together.
-
+Gaming, anime, technology, coding,
+creativity and a whole lot of fire.
+This is the Firefox universe.
 </p>
 
-<a
-class="btn"
-href="#history">
-
-🐉 START THE SAGA
-
-</a>
+<a class="btn" href="#about">ENTER MY WORLD</a>
 
 </div>
 
 </section>
 
-
-<!-- =========================
-     DRAGON BALL HISTORY
-========================= -->
-
-<section id="history">
-
-<h2 class="title">
-🐉 THE DRAGON BALL CHRONICLES
-</h2>
-
-<p class="sub">
-
-1986 → 2026
-
-<br>
-
-Four decades of transformations,
-rivals, legends and impossible
-power-ups.
-
-</p>
-
-
-<div class="timeline">
-
-
-<div class="era">
-
-<div class="year">
-1986
-</div>
-
-<h3>
-🌟 THE FIRST ADVENTURE
-</h3>
-
-<p>
-
-A young Goku meets Bulma and
-begins the search for the seven
-Dragon Balls.
-
-The adventure starts small...
-
-but the legend is about to become
-enormous.
-
-</p>
-
-<div class="power">
-Power Level: BEGINNER
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-1989
-</div>
-
-<h3>
-⚡ DRAGON BALL Z
-</h3>
-
-<p>
-
-The story goes full power.
-
-Goku learns about his Saiyan
-heritage, the Z Fighters rise,
-and Earth's battles become
-battles for the universe.
-
-</p>
-
-<div class="power">
-Power Level: SAIYAN
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-1992
-</div>
-
-<h3>
-🔥 THE SUPER SAIYAN LEGEND
-</h3>
-
-<p>
-
-Golden hair.
-
-Golden aura.
-
-A transformation that changes
-everything.
-
-The Super Saiyan form becomes
-one of anime's most famous
-moments.
-
-</p>
-
-<div class="power">
-Power Level: 9000+
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-1996
-</div>
-
-<h3>
-💥 DRAGON BALL GT
-</h3>
-
-<p>
-
-Goku becomes a kid again and
-the heroes head into a new
-adventure.
-
-Then Super Saiyan 4 arrives
-with a completely different
-kind of power.
-
-</p>
-
-<div class="power">
-Power Level: SSJ4
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2009
-</div>
-
-<h3>
-🎬 DRAGON BALL KAI
-</h3>
-
-<p>
-
-The classic Z story gets a
-refreshed presentation with
-Dragon Ball Kai, bringing the
-adventure to another generation
-of viewers.
-
-</p>
-
-<div class="power">
-Power Level: REBOOTED
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2013
-</div>
-
-<h3>
-🌌 GODS ENTER THE BATTLE
-</h3>
-
-<p>
-
-Battle of Gods introduces
-Beerus and the Super Saiyan God
-level.
-
-Goku's world suddenly becomes
-a universe of gods and cosmic
-battles.
-
-</p>
-
-<div class="power">
-Power Level: GOD
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2015
-</div>
-
-<h3>
-🌌 DRAGON BALL SUPER
-</h3>
-
-<p>
-
-Goku and Vegeta face stronger
-rivals, gods and entire
-universes.
-
-The Tournament of Power is
-waiting at the end of this road.
-
-</p>
-
-<div class="power">
-Power Level: UNIVERSAL
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2017
-</div>
-
-<h3>
-✨ ULTRA INSTINCT
-</h3>
-
-<p>
-
-During the Tournament of Power,
-Goku reaches Ultra Instinct —
-a state built around incredible
-reactions and movement.
-
-The silver-haired legend is born.
-
-</p>
-
-<div class="power">
-Power Level: TRANSCENDED
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2018
-</div>
-
-<h3>
-❄️ BROLY RETURNS
-</h3>
-
-<p>
-
-Dragon Ball Super: Broly brings
-a legendary Saiyan into the
-modern story and gives Goku and
-Vegeta another explosive
-challenge.
-
-</p>
-
-<div class="power">
-Power Level: LEGENDARY
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2022
-</div>
-
-<h3>
-💜 ULTRA EGO
-</h3>
-
-<p>
-
-Vegeta takes a different road
-to power through Ultra Ego,
-embracing destruction energy
-and proving the Saiyan rivalry
-is nowhere near finished.
-
-</p>
-
-<div class="power">
-Power Level: DESTRUCTION
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2024
-</div>
-
-<h3>
-🐉 DRAGON BALL DAIMA
-</h3>
-
-<p>
-
-A new adventure begins with
-familiar heroes facing an
-unexpected transformation and
-a mysterious new journey.
-
-</p>
-
-<div class="power">
-Power Level: MYSTERY
-</div>
-
-</div>
-
-
-<div class="era">
-
-<div class="year">
-2026
-</div>
-
-<h3>
-🔥 THE NEXT CHAPTER
-</h3>
-
-<p>
-
-Forty years after the anime
-began, Dragon Ball is still a
-legendary part of anime culture.
-
-The future is open...
-
-and the next power-up is waiting
-somewhere beyond the horizon.
-
-</p>
-
-<div class="power">
-Power Level: ???
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     ABOUT FIREFOX
-========================= -->
+<!-- ABOUT -->
 
 <section id="about">
 
-<h2 class="title">
-🦊 ABOUT FIREFOX
-</h2>
+<h2 class="title">🦊 ABOUT FIREFOX</h2>
 
-<p class="sub">
-The player behind the screen.
-</p>
-
+<p class="sub">The player behind the screen.</p>
 
 <div class="about">
 
@@ -1342,825 +521,361 @@ alt="Firefox">
 
 <div class="abouttext">
 
+<p>Yo! I'm <strong>Firefox</strong>. 🦊🔥</p>
+
+<br>
+
 <p>
-Yo! I'm <strong>Firefox</strong>. 🦊🔥
+I'm into <strong>gaming, anime, technology,
+coding, websites and AI</strong>.
 </p>
 
 <br>
 
 <p>
-
-I'm into
-<strong>
-Dragon Ball, anime, gaming,
-technology, coding, websites,
-AI
-</strong>
-
-and creating cool things.
-
+I like taking an idea that sounds crazy
+and asking:
+<strong>"Can I actually build this?"</strong>
 </p>
 
 <br>
 
 <p>
-
-I like taking an idea that
-sounds crazy and asking:
-
-<strong>
-"Can I actually build this?"
-</strong>
-
+I'm learning, experimenting and making
+things one power-up at a time.
 </p>
 
 <br>
 
 <p>
-
-I'm learning, experimenting and
-making things one power-up at
-a time.
-
-</p>
-
-<br>
-
-<p>
-
-<strong>
-This website isn't my final form.
-It's just the beginning.
-</strong>
-
-⚡
-
+<strong>This website isn't my final form.
+It's just the beginning.</strong> ⚡
 </p>
 
 </div>
-
 </div>
-
 </section>
 
+<!-- MY WORLD -->
 
-<!-- =========================
-     MY WORLD
-========================= -->
+<section id="world">
 
-<section>
+<h2 class="title">🌎 MY WORLD</h2>
 
-<h2 class="title">
-🌎 MY WORLD
-</h2>
-
-<p class="sub">
-The things that make Firefox... Firefox.
-</p>
-
+<p class="sub">The things that make Firefox... Firefox.</p>
 
 <div class="grid">
 
+<div class="card">
+<div class="icon">🐉</div>
+<h3>Anime</h3>
+<p>Epic characters, powerful transformations, legendary moments and stories.</p>
+</div>
 
 <div class="card">
-
-<div class="icon">
-🐉
+<div class="icon">🎮</div>
+<h3>Gaming</h3>
+<p>Games, challenges, adventures and discovering new worlds.</p>
 </div>
-
-<h3>
-Dragon Ball
-</h3>
-
-<p>
-
-Transformations, rivalries,
-legendary battles and power
-levels that keep breaking
-the scouter.
-
-</p>
-
-</div>
-
 
 <div class="card">
-
-<div class="icon">
-🎮
+<div class="icon">💻</div>
+<h3>Technology</h3>
+<p>Coding, websites, AI, computers and learning how technology works.</p>
 </div>
-
-<h3>
-Gaming
-</h3>
-
-<p>
-
-Games, challenges, adventures
-and discovering new worlds.
-
-</p>
-
-</div>
-
 
 <div class="card">
-
-<div class="icon">
-💻
-</div>
-
-<h3>
-Technology
-</h3>
-
-<p>
-
-Coding, websites, AI,
-computers and learning how
-technology works.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<div class="icon">
-🚀
-</div>
-
-<h3>
-Creating
-</h3>
-
-<p>
-
-Turning random ideas into
-actual projects and seeing
-how far they can go.
-
-</p>
-
+<div class="icon">🚀</div>
+<h3>Creating</h3>
+<p>Turning random ideas into actual projects and seeing how far they can go.</p>
 </div>
 
 </div>
-
 </section>
 
-
-<!-- =========================
-     GAMING HUB
-========================= -->
+<!-- GAMING -->
 
 <section id="gaming">
 
-<h2 class="title">
-🎮 FIREFOX GAMING HUB
-</h2>
+<h2 class="title">🎮 FIREFOX GAMING HUB</h2>
 
-<p class="sub">
-
-When the Dragon Balls aren't
-enough, Firefox enters the
-gaming arena.
-
-</p>
-
+<p class="sub">When it's game time, Firefox enters the arena.</p>
 
 <div class="grid">
 
-
-<!-- XBOX -->
+<div class="card gaming-card">
+<div class="icon">🟩🎮</div>
+<h3>Xbox / Minecraft</h3>
+<p>Xbox and Minecraft are part of the Firefox gaming arsenal.</p>
+<br>
+<p>Gamertag: <span class="username">Firefox5434</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.xbox.com/en-US/play/user/Firefox5434">🎮 XBOX PROFILE</a>
+</div>
 
 <div class="card gaming-card">
-
-<div class="icon">
-🟩🎮
-</div>
-
-<h3>
-Xbox / Minecraft
-</h3>
-
-<p>
-
-Xbox and Minecraft are part
-of the Firefox gaming arsenal.
-
-</p>
-
+<div class="icon">🟥</div>
+<h3>Roblox</h3>
+<p>Exploring Roblox worlds, playing games and creating chaos. 😎</p>
 <br>
-
-<p>
-
-Gamertag:
-
-<span class="username">
-Firefox5434
-</span>
-
-</p>
-
-<a
-class="btn"
-target="_blank"
-rel="noopener"
-href="https://www.xbox.com/en-US/play/user/Firefox5434">
-
-🎮 XBOX PROFILE
-
-</a>
-
+<p>Profile ID: <span class="username">8150472164</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.roblox.com/users/8150472164/profile">🟥 ROBLOX PROFILE</a>
 </div>
-
-
-<!-- ROBLOX -->
 
 <div class="card gaming-card">
-
-<div class="icon">
-🟥
-</div>
-
-<h3>
-Roblox
-</h3>
-
-<p>
-
-Exploring Roblox worlds,
-playing games and creating
-chaos. 😎
-
-</p>
-
+<div class="icon">🟪</div>
+<h3>Epic Games</h3>
+<p>Another battlefield in the Firefox gaming universe.</p>
 <br>
-
-<p>
-
-Profile ID:
-
-<span class="username">
-8150472164
-</span>
-
-</p>
-
-<a
-class="btn"
-target="_blank"
-rel="noopener"
-href="https://www.roblox.com/users/8150472164/profile">
-
-🟥 ROBLOX PROFILE
-
-</a>
-
+<p>Username: <span class="username">Firefox_realX</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://store.epicgames.com/">🟪 EPIC GAMES</a>
 </div>
-
-
-<!-- EPIC -->
 
 <div class="card gaming-card">
-
-<div class="icon">
-🟪
-</div>
-
-<h3>
-Epic Games
-</h3>
-
-<p>
-
-Another battlefield in the
-Firefox gaming universe.
-
-</p>
-
+<div class="icon">⚙️</div>
+<h3>Steam</h3>
+<p>The Steam side of the Firefox gaming arsenal.</p>
 <br>
+<p>Profile: <span class="username">Firefox</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://steamcommunity.com/profiles/76561198701827138/">⚙️ STEAM PROFILE</a>
+</div>
 
-<p>
+</div>
+</section>
 
-Username:
+<!-- SOCIAL MEDIA -->
 
-<span class="username">
-Firefox_realX
-</span>
+<section id="socials">
 
+<h2 class="title">🌐 FIND FIREFOX ONLINE</h2>
+
+<p class="sub">Different accounts. Same Firefox energy. 🔥</p>
+
+<div class="grid">
+
+<div class="card social-card">
+<div class="icon">💬</div>
+<span class="social-label">DISCORD · MAIN</span>
+<h3>Main Account</h3>
+<p class="social-handle">therealfirefox67</p>
+<p>My main Discord account.</p>
+</div>
+
+<div class="card social-card">
+<div class="icon">💬</div>
+<span class="social-label">DISCORD · ALT</span>
+<h3>Alt Account</h3>
+<p class="social-handle">therealfirefox2567</p>
+<p>My alternate Discord account.</p>
+</div>
+
+<div class="card social-card">
+<div class="icon">💬</div>
+<span class="social-label">DISCORD · OTHER ALT</span>
+<h3>Other Alt</h3>
+<p class="social-handle">theotherrealfirefox2567</p>
+<p>Another Firefox Discord account.</p>
+</div>
+
+<div class="card social-card">
+<div class="icon">▶️</div>
+<span class="social-label">YOUTUBE</span>
+<h3>YouTube Channel</h3>
+<p class="social-handle">@therealfirefox</p>
+<p>Videos, edits and more from Firefox.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@therealfirefox">▶ VISIT MY CHANNEL</a>
+</div>
+
+</div>
+
+<p class="note">
+Discord usernames are displayed for identification.
+They are not clickable invite links.
 </p>
-
-<a
-class="btn"
-target="_blank"
-rel="noopener"
-href="https://store.epicgames.com/">
-
-🟪 EPIC GAMES
-
-</a>
-
-</div>
-
-
-<!-- STEAM -->
-
-<div class="card gaming-card">
-
-<div class="icon">
-⚙️
-</div>
-
-<h3>
-Steam
-</h3>
-
-<p>
-
-The Steam side of the
-Firefox gaming arsenal.
-
-</p>
-
-<br>
-
-<p>
-
-Profile:
-
-<span class="username">
-Firefox
-</span>
-
-</p>
-
-<a
-class="btn"
-target="_blank"
-rel="noopener"
-href="https://steamcommunity.com/profiles/76561198701827138/">
-
-⚙️ STEAM PROFILE
-
-</a>
-
-</div>
-
-</div>
 
 </section>
 
-
-<!-- =========================
-     STATS
-========================= -->
+<!-- STATS -->
 
 <section>
 
-<h2 class="title">
-⚡ FIREFOX SAIYAN STATS
-</h2>
-
+<h2 class="title">⚡ FIREFOX SAIYAN STATS</h2>
 
 <div class="stats">
 
+<div class="stat">
+<div class="stathead">
+<span>Creativity</span><b>95%</b>
+</div>
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
 
 <div class="stat">
-
 <div class="stathead">
-
-<span>
-Creativity
-</span>
-
-<b>
-95%
-</b>
-
+<span>Gaming</span><b>90%</b>
 </div>
-
-<div class="bar">
-
-<div
-class="fill"
-style="width:95%">
+<div class="bar"><div class="fill" style="width:90%"></div></div>
 </div>
-
-</div>
-
-</div>
-
 
 <div class="stat">
-
 <div class="stathead">
-
-<span>
-Gaming
-</span>
-
-<b>
-90%
-</b>
-
+<span>Coding</span><b>85%</b>
 </div>
-
-<div class="bar">
-
-<div
-class="fill"
-style="width:90%">
+<div class="bar"><div class="fill" style="width:85%"></div></div>
 </div>
-
-</div>
-
-</div>
-
 
 <div class="stat">
-
 <div class="stathead">
-
-<span>
-Coding
-</span>
-
-<b>
-85%
-</b>
-
+<span>Firefox Energy</span><b>9999+</b>
 </div>
-
-<div class="bar">
-
-<div
-class="fill"
-style="width:85%">
+<div class="bar"><div class="fill" style="width:100%"></div></div>
 </div>
 
 </div>
-
-</div>
-
-
-<div class="stat">
-
-<div class="stathead">
-
-<span>
-Dragon Ball Energy
-</span>
-
-<b>
-9999+
-</b>
-
-</div>
-
-<div class="bar">
-
-<div
-class="fill"
-style="width:100%">
-</div>
-
-</div>
-
-</div>
-
-
-</div>
-
 </section>
 
-
-<!-- =========================
-     POWER LAB
-========================= -->
+<!-- POWER LAB -->
 
 <section id="power">
 
-<h2 class="title">
-⚡ POWER LAB
-</h2>
+<h2 class="title">⚡ POWER LAB</h2>
 
-<p class="sub">
-Let's see what the scouter says...
-</p>
-
+<p class="sub">Let's see what the scouter says...</p>
 
 <div class="card powerlab">
 
-<h3>
-SCOUTER ONLINE
-</h3>
+<h3>SCOUTER ONLINE</h3>
 
+<div id="powerNumber" class="number">9,001</div>
 
-<div
-id="powerNumber"
-class="number">
-
-9,001
-
-</div>
-
-
-<button
-class="btn"
-onclick="powerUp()">
-
-⚡ POWER UP!
-
-</button>
-
+<button class="btn" onclick="powerUp()">⚡ POWER UP!</button>
 
 <div class="powerbar">
-
-<div
-id="powerFill"
-class="powerfill">
-
+<div id="powerFill" class="powerfill"></div>
 </div>
 
-</div>
-
-
-<p
-id="scouter"
-style="
-color:#aaa;
-font-size:19px">
-
-Scouter:
-standing by...
-
+<p id="scouter" style="color:#aaa;font-size:19px">
+Scouter: standing by...
 </p>
 
 </div>
-
 </section>
 
-
-<!-- =========================
-     QUIZ
-========================= -->
+<!-- QUIZ -->
 
 <section id="quiz">
 
-<h2 class="title">
-🧠 DRAGON BALL QUIZ
-</h2>
+<h2 class="title">🧠 DRAGON BALL QUIZ</h2>
 
-<p class="sub">
-Only true Z Warriors survive this test.
-</p>
+<p class="sub">Only true Z Warriors survive this test.</p>
 
+<div class="card" style="max-width:700px;margin:auto">
 
-<div
-class="card"
-style="
-max-width:700px;
-margin:auto">
-
-<div
-style="
-font-size:26px;
-margin-bottom:20px">
-
+<div style="font-size:24px;margin-bottom:20px">
 Who is Goku's legendary Saiyan rival?
-
 </div>
 
+<button class="answer" onclick="answer(this,false)">A. Krillin</button>
 
-<button
-class="answer"
-onclick="answer(this,false)">
+<button class="answer" onclick="answer(this,true)">B. Vegeta</button>
 
-A. Krillin
+<button class="answer" onclick="answer(this,false)">C. Yamcha</button>
 
-</button>
+<button class="answer" onclick="answer(this,false)">D. Mr. Satan</button>
 
-
-<button
-class="answer"
-onclick="answer(this,true)">
-
-B. Vegeta
-
-</button>
-
-
-<button
-class="answer"
-onclick="answer(this,false)">
-
-C. Yamcha
-
-</button>
-
-
-<button
-class="answer"
-onclick="answer(this,false)">
-
-D. Mr. Satan
-
-</button>
-
-
-<p
-id="quizResult"
-style="
-margin-top:20px;
-font-size:20px">
-
-</p>
+<p id="quizResult" style="margin-top:20px;font-size:20px"></p>
 
 </div>
-
 </section>
 
-
-<!-- =========================
-     FINAL
-========================= -->
+<!-- END -->
 
 <section class="final">
 
-<h2>
-🔥 THE FIREFOX SAGA IS JUST BEGINNING.
-</h2>
+<h2>🔥 THE FIREFOX SAGA IS JUST BEGINNING.</h2>
 
 <p>
-
-Every Saiyan starts somewhere.
-
-Every creator starts with an idea.
-
 Keep learning.
-
 Keep creating.
-
+Keep exploring.
 Keep powering up.
-
+The next level is yours to discover.
 </p>
 
-
-<a
-class="btn"
-href="#home">
-
-🔥 BACK TO TOP
-
-</a>
+<a class="btn" href="#home">🔥 BACK TO TOP</a>
 
 </section>
 
-
-<!-- =========================
-     FOOTER
-========================= -->
-
 <footer>
-
 © 2026 Firefox 🦊🔥
-
 <br><br>
-
-Built with imagination,
-code and Dragon Ball energy.
-
+Built with imagination, code and creativity.
 </footer>
-
 
 <script>
 
 /* POWER LAB */
 
-function powerUp(){
+function powerUp() {
 
-    const n =
-        Math.floor(
-            Math.random()*999999
-        ) + 9001;
+const n = Math.floor(Math.random()*999999)+9001;
 
-    document
-        .getElementById(
-            "powerNumber"
-        )
-        .textContent =
-            n.toLocaleString();
+document.getElementById("powerNumber").textContent =
+n.toLocaleString();
 
-    document
-        .getElementById(
-            "powerFill"
-        )
-        .style.width =
-            Math.min(
-                100,
-                Math.floor(n/10000)
-            ) + "%";
+document.getElementById("powerFill").style.width =
+Math.min(100,Math.floor(n/10000))+"%";
 
+const s = document.getElementById("scouter");
 
-    const s =
-        document.getElementById(
-            "scouter"
-        );
-
-
-    if(n > 900000){
-
-        s.textContent =
-            "🚨 SCOUTER ERROR: POWER LEVEL TOO HIGH!!!";
-
-    }
-
-    else if(n > 600000){
-
-        s.textContent =
-            "🔥 LEGENDARY POWER DETECTED!";
-
-    }
-
-    else if(n > 300000){
-
-        s.textContent =
-            "⚡ EXTREME POWER DETECTED!";
-
-    }
-
-    else{
-
-        s.textContent =
-            "💥 POWER LEVEL RISING!";
-
-    }
-
+if(n > 900000) {
+s.textContent = "🚨 SCOUTER ERROR: POWER LEVEL TOO HIGH!!!";
+}
+else if(n > 600000) {
+s.textContent = "🔥 LEGENDARY POWER DETECTED!";
+}
+else if(n > 300000) {
+s.textContent = "⚡ EXTREME POWER DETECTED!";
+}
+else {
+s.textContent = "💥 POWER LEVEL RISING!";
 }
 
+}
 
 /* QUIZ */
 
-function answer(button,correct){
+function answer(button,correct) {
 
-    document
-        .querySelectorAll(
-            ".answer"
-        )
-        .forEach(
-            b => b.disabled = true
-        );
+document.querySelectorAll(".answer").forEach(b => {
+b.disabled = true;
+});
 
+button.classList.add(correct ? "correct" : "wrong");
 
-    button
-        .classList
-        .add(
-            correct
-            ? "correct"
-            : "wrong"
-        );
-
-
-    document
-        .getElementById(
-            "quizResult"
-        )
-        .textContent =
-
-        correct
-
-        ? "🔥 CORRECT! Saiyan potential detected!"
-
-        : "❌ Wrong! The answer was Vegeta.";
+document.getElementById("quizResult").textContent =
+correct
+? "🔥 CORRECT! Saiyan potential detected!"
+: "❌ Not quite! The answer was Vegeta.";
 
 }
 
-
 /* FIRE PARTICLES */
 
-for(let i=0;i<35;i++){
+for(let i=0;i<35;i++) {
 
-    const p =
-        document.createElement(
-            "div"
-        );
+const p = document.createElement("div");
 
-    p.className =
-        "spark";
+p.className = "spark";
 
-    p.style.left =
-        Math.random()*100 + "%";
+p.style.left = Math.random()*100+"%";
 
-    p.style.animationDuration =
-        (4 + Math.random()*8) + "s";
+p.style.animationDuration =
+(4+Math.random()*8)+"s";
 
-    p.style.animationDelay =
-        Math.random()*8 + "s";
+p.style.animationDelay =
+Math.random()*8+"s";
 
-    document.body
-        .appendChild(p);
+document.body.appendChild(p);
 
 }
 
